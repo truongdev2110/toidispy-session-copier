@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Toidispy Session Copier",
+  "version": "1.2.0",
+  "description": "Copies your own toidispy login session to the clipboard, or hands it to the WeLast dashboard when you ask it to.",
+  "minimum_chrome_version": "102",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwjutmp/viiH4oHWfeikbv6wdy5MnVQ8/4DwxT9SsEo6CpJn6VKDdLerfRr33g+77osSd+8VVwYCGJDyf+GfmMEAK2oXSwU2tyME9J9lRRCKGv1RLd5mG0U+fN1+G7QJ/x3YntGo/ZpOuh8ZTQ/Ywdou8XFaIOuIJuP8iZaCeegedhipTVXqaQn8/pWmuvKE5RurUfelpujoFxvWCCDCYjWw5M+inL1mzE5B3EkiOya22AnKg3Ywl+taHppX2nDaQfqmMyzMtzHreRHSBYQJ4uStqs64nxwlyRZ80IRM0aTx2JWCu1IHDOZiq3Cxtxakoe4lERDv/vWx+9wlc5mT3yQIDAQAB",
+  "permissions": [
+    "cookies"
+  ],
+  "host_permissions": [
+    "https://toidispy.com/*",
+    "https://*.toidispy.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "externally_connectable": {
+    "matches": [
+      "https://data.welast.vn/*",
+      "https://dash.staging.welast.vn/*",
+      "http://localhost:5001/*"
+    ]
+  },
+  "action": {
+    "default_title": "Copy toidispy session",
+    "default_popup": "src/popup.html"
+  }
+}

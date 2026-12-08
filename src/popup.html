@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Toidispy Session Copier</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Toidispy session</h1>
+    <p id="status" class="status"></p>
+    <dl id="details" class="details" hidden>
+      <dt>User ID</dt>
+      <dd id="user-id"></dd>
+      <dt>Session expires</dt>
+      <dd id="expires"></dd>
+    </dl>
+    <label class="option">
+      <input id="sign-out" type="checkbox" checked />
+      Sign this browser out of toidispy after copying
+    </label>
+    <button id="copy" type="button" disabled>Copy session</button>
+    <a id="login" class="login" target="_blank" rel="noreferrer" hidden>Open toidispy to log in</a>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
