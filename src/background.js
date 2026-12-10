@@ -13,9 +13,11 @@ const loginOnce = (returnTab) => {
 
 const getSession = async (message, sender) => {
   let session = await readSession();
+  let accessToken = null;
   if (!session.refresh && message.login !== false) {
     const login = await loginOnce(sender.tab);
     if (login.error) return { ok: false, error: login.error };
+    accessToken = login.accessToken;
     session = await readSession();
   }
   if (!session.refresh) return { ok: false, error: ERROR_CODES.notLoggedIn };
@@ -26,6 +28,7 @@ const getSession = async (message, sender) => {
   return {
     ok: true,
     session: cookie,
+    accessToken,
     userId: session.userId ?? null,
     expiresAt: session.refresh.expirationDate ? session.refresh.expirationDate * 1000 : null,
     signedOut: signOut
